@@ -8,7 +8,7 @@ import 'widgets.dart';
 import 'auth.dart';
 import 'editor.dart';
 import 'posts.dart';
-import 'screens.dart' show newChat;
+import 'features/messages/messages_page.dart';
 
 class StoryStrip extends StatelessWidget {
   const StoryStrip({super.key});

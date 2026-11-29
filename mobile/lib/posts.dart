@@ -4,7 +4,8 @@ import 'store.dart';
 import 'widgets.dart';
 import 'auth.dart';
 import 'editor.dart';
-import 'screens.dart';
+import 'features/profile/profile_page.dart';
+import 'features/messages/messages_page.dart';
 import 'stories.dart';
 
 class PostCard extends StatefulWidget {
