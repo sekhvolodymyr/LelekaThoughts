@@ -8,7 +8,6 @@ import '../../widgets.dart';
 import '../../posts.dart';
 
 import '../../shared/auth_required.dart';
-import '../../features/messages/messages_page.dart';
 
 class NotificationsPage extends StatefulWidget {
   const NotificationsPage({super.key});

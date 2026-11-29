@@ -13,7 +13,6 @@ import '../../auth.dart';
 import '../../posts.dart';
 import '../../stories.dart';
 
-import '../../features/messages/messages_page.dart';
 
 class ProfilePage extends StatefulWidget {
   final String id;

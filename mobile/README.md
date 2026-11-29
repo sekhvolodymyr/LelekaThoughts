@@ -1,4 +1,6 @@
-# LelekaThoughts для Android
+# LelekaThoughts для Android та iPhone
+
+iPhone-проєкт розташований у гілці `codex/flutter-ios` і використовує той самий Flutter UI та спільну базу. Налаштування Xcode, підпису Apple та TestFlight: [IOS-SETUP.md](IOS-SETUP.md).
 
 Окремий нативний Flutter-клієнт вебверсії `https://lelekathoughts.vercel.app`, без WebView. Код розташований у `mobile/` гілки `codex/flutter-android`; вебзастосунок залишається в `app/`.
 

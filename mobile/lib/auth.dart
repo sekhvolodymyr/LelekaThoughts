@@ -157,6 +157,19 @@ class _AuthPanelState extends StoreState<AuthPanel> {
             const Text('LelekaThoughts'),
             const SizedBox(height: 18),
             if (mode != 'new-password') ...[
+              if (Theme.of(context).platform == TargetPlatform.iOS)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: OutlinedButton.icon(
+                    onPressed: busy ? null : () => run(() => app.apple()),
+                    icon: const Icon(Icons.apple),
+                    label: Text(
+                      app.language == 'uk'
+                          ? 'Продовжити з Apple'
+                          : 'Continue with Apple',
+                    ),
+                  ),
+                ),
               OutlinedButton.icon(
                 onPressed: busy ? null : () => run(() => app.google()),
                 icon: const Text(

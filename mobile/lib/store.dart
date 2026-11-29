@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'palette.dart';
+import 'services/apple_auth.dart' as apple_auth;
 
 import 'core/config.dart';
 import 'core/records.dart';
@@ -299,6 +300,11 @@ class AppStore extends ChangeNotifier {
       });
       await db.auth.setSession(text(row(result['session'])['refresh_token']));
     }
+    await refresh();
+  }
+
+  Future<void> apple() async {
+    await apple_auth.signInWithApple(db);
     await refresh();
   }
 

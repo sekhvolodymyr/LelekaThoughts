@@ -39,7 +39,7 @@ jobs:
           flutter test
       - name: Validate Apple metadata
         run: |
-          plutil -lint ios/Runner/Info.plist ios/Flutter/AppFrameworkInfo.plist
+          plutil -lint ios/Runner/Info.plist ios/Flutter/AppFrameworkInfo.plist ios/Runner/PrivacyInfo.xcprivacy ios/Runner/Runner.entitlements
           plutil -lint ios/Runner.xcodeproj/project.pbxproj
       - name: Build iPhone simulator app
         run: |
