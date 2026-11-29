@@ -1,0 +1,73 @@
+name: iOS Preview
+on:
+  push:
+    branches: [codex/flutter-ios]
+    paths: ['mobile/**', '.github/workflows/ios-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned Flutter SDK
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          git -C "$RUNNER_TEMP/flutter" checkout ab2912035e160d9cad6306df307576da6128ebdb
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
+          "$RUNNER_TEMP/flutter/bin/flutter" precache --ios
+      - name: Resolve pinned dependencies and test shared code
+        run: |
+          set -eo pipefail
+          mkdir -p build/ios-preview
+          flutter --version | tee build/ios-preview/toolchain.log
+          xcodebuild -version | tee -a build/ios-preview/toolchain.log
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Validate Apple metadata
+        run: |
+          plutil -lint ios/Runner/Info.plist ios/Flutter/AppFrameworkInfo.plist
+          plutil -lint ios/Runner.xcodeproj/project.pbxproj
+      - name: Build iPhone simulator app
+        run: |
+          set -eo pipefail
+          flutter build ios --simulator --debug --no-codesign 2>&1 | tee build/ios-preview/simulator-build.log
+          ditto -c -k --sequesterRsrc --keepParent build/ios/iphonesimulator/Runner.app build/ios-preview/LelekaThoughts-1.1.1-iOS-Simulator.zip
+      - name: Exercise shared screens on an iPhone simulator
+        run: |
+          set -eo pipefail
+          DEVICE_ID="$(xcrun simctl list devices available -j | python3 -c 'import sys,json; devices=json.load(sys.stdin)["devices"]; print(next(d["udid"] for group in devices.values() for d in group if d.get("isAvailable") and d["name"].startswith("iPhone")))')"
+          xcrun simctl boot "$DEVICE_ID" || true
+          xcrun simctl bootstatus "$DEVICE_ID" -b
+          flutter test integration_test/updates_test.dart -d "$DEVICE_ID" 2>&1 | tee build/ios-preview/simulator-test.log
+          xcrun simctl io "$DEVICE_ID" screenshot build/ios-preview/iphone-screen.png
+      - name: Build unsigned iPhone app
+        run: |
+          set -eo pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee build/ios-preview/device-build.log
+          ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app build/ios-preview/LelekaThoughts-1.1.1-iPhone-UNSIGNED.zip
+          printf '%s\n' "Unsigned app: cannot be installed on an iPhone until signed with Apple development/distribution credentials." > build/ios-preview/READ-ME.txt
+          cd build/ios-preview
+          shasum -a 256 *.zip > SHA256SUMS.txt
+      - name: Save build outputs and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LelekaThoughts-iOS-preview
+          path: mobile/build/ios-preview/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: warn

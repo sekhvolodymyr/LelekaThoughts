@@ -15,7 +15,7 @@ import '../test/support/fake_blog.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
-    'Android: shared public blog API, embroidery theme, editor and article reader',
+    'Native: shared public blog API, embroidery theme, editor and article reader',
     (tester) async {
       final response = await http
           .get(
@@ -61,7 +61,7 @@ void main() {
       expect(app.palette.id, 'vyshyvanka');
       expect(app.prefs.getString('theme'), 'vyshyvanka');
       expect(find.byType(EmbroideryBand), findsWidgets);
-      await binding.convertFlutterSurfaceToImage();
+      if (Platform.isAndroid) await binding.convertFlutterSurfaceToImage();
       await tester.pumpAndSettle();
       Future<void> capture(String name) async {
         final bytes = await binding.takeScreenshot(name);
