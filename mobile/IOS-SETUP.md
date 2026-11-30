@@ -13,7 +13,10 @@ Bundle ID: io.lelekathoughts.app. Мінімальна iOS: 15.0.
 
 ## Збірка на Mac
 
-Потрібні Xcode з компонентами iOS та Flutter 3.50.0 / Dart 3.14.0.
+Потрібні Xcode 26.x з компонентами iOS та Flutter 3.50.0 / Dart 3.14.0.
+Зафіксований відеоплагін використовує нові Swift concurrency API:
+типовий Xcode 16.4 runner не підходить. CI вибирає найновіший
+встановлений Xcode.
 
 ```bash
 cd mobile
@@ -52,9 +55,14 @@ CI не отримує Apple-секретів і не виконує App Store-�
 
 ## Перевірки
 
-CI збирає simulator .app, запускає iPhone Simulator UI-тест і збирає
-device .app без підпису. Артефакти CI зберігаються один день.
-UI-тест читає публічний API; зміни статей виконуються у fixture-сховищі.
+CI збирає simulator .app і device .app без підпису, встановлює основний
+застосунок в iPhone Simulator, перевіряє живий процес і зберігає скриншот.
+Артефакти CI зберігаються один день.
+Сценарій integration_test/updates_test.dart можна запускати окремо
+на Mac: flutter test integration_test/updates_test.dart -d DEVICE_ID.
+Перший hosted-прогін цього сценарію не завершився після Xcode-компіляції;
+його було скасовано. Успішний UI-сценарій iOS поки не підтверджений.
+Цей тест читає публічний API; зміни статей — у fixture-сховищі.
 Стан Xcode-збірки дивитися в останньому успішному iOS Preview run.
 
 Локальні тести Apple входу перевіряють nonce, обмін токена й відмову без
