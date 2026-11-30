@@ -55,6 +55,14 @@ CI не отримує Apple-секретів і не виконує App Store-�
 
 ## Перевірки
 
+Підтверджено 30.11.2026 на commit dc788264f53286765c29394e457af373be3bd20d:
+11 автоматичних тестів, аналіз без warnings/errors, обидві Xcode-збірки,
+запуск основного застосунку на iPhone 16 / iOS 18.6 Simulator.
+Скриншот показує українську стрічку з даними спільного API.
+Toolchain: Flutter 3.50.0, Dart 3.14.0, Xcode 26.3.
+CI: https://github.com/sekhvolodymyr/LelekaThoughts/actions/runs/46326649638
+Це перевірка старту; усі сценарії взаємодії на iPhone не перевірені.
+
 CI збирає simulator .app і device .app без підпису, встановлює основний
 застосунок в iPhone Simulator, перевіряє живий процес і зберігає скриншот.
 Артефакти CI зберігаються один день.

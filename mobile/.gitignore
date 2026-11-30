@@ -50,4 +50,9 @@ android/key.properties
 *.jks
 *.keystore
 native-qa.json
+*.p8
+*.p12
+*.mobileprovision
+*.provisionprofile
+ios/ExportOptions.local.plist
 android/.kotlin/
